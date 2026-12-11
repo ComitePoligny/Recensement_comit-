@@ -343,12 +343,16 @@
                         <th>Date de naissance</th>
                         <th>Lieu de naissance / dpt</th>
                         <th>N° dpt</th>
+                        <th>Grade</th>
+                        <th>Matricule recrutement</th>
+                        <th>Matricule au corps</th>
+                        <th>Unité</th>
                         <th>Date de décès</th>
                         <th>Cause du décès</th>
                         <th>Âge</th>
                         <th>Mention</th>
-                        <th>Lieu de sépulture</th>
-                       >
+                        <th>Lieu sépulture</th>
+                        
                     </tr>
                 </thead>
                 <tbody id="corps-tableau"></tbody>
@@ -721,7 +725,7 @@
                 const causeDeces = getVal(ligne, ['Cause décès', 'Cause deces']);
                 const age = getVal(ligne, ['Age', 'Âge']);
                 const mention = getVal(ligne, ['Mention']);
-                const lieuSepul = getVal(ligne, ['Lieu sépulture']);
+               
                 let imgQrHtml = fileQr;
                 if (fileQr.match(/\.(jpeg|jpg|gif|png)$/i)) {
                     imgQrHtml = `<img src="${fileQr}" class="img-qrcode" alt="QR Code">`;
@@ -735,6 +739,10 @@
                     <td>${dateNaiss}</td>
                     <td>${lieuNaiss}</td>
                     <td>${numDept}</td>
+                    <td>${grade}</td>
+                    <td>${matRecrut}</td>
+                    <td>${matCorps}</td>
+                    <td>${unite}</td>
                     <td>${dateDeces}</td>
                     <td>${causeDeces}</td>
                     <td>${age}</td>
