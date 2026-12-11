@@ -347,6 +347,7 @@
                         <th>Cause du décès</th>
                         <th>Âge</th>
                         <th>Mention</th>
+                        <th>Lieu de sépulture</th>
                        >
                     </tr>
                 </thead>
@@ -721,14 +722,6 @@
                 const age = getVal(ligne, ['Age', 'Âge']);
                 const mention = getVal(ligne, ['Mention']);
                 const lieuSepul = getVal(ligne, ['Lieu sépulture']);
-                const acteNaiss = getVal(ligne, ['acte de naissance']);
-                const acteDeces = getVal(ligne, ['acte de décès', 'acte de deces']);
-                const ficheMat = getVal(ligne, ['fiche matricule']);
-                const memoireHommes = getVal(ligne, ['Fiche Mémoire des hommes', 'fiche memoire des hommes', 'memoire des hommes']);
-                const memorialGenweb = getVal(ligne, ['Fiche Mémorial GenWeb', 'fiche memorial genweb', 'memorial genweb']);
-                const fileQr = getVal(ligne, ['FICHIER QRCODE', 'fichier qrcode']);
-                const qrCode = getVal(ligne, ['QRCODE', 'qrcode']);
-
                 let imgQrHtml = fileQr;
                 if (fileQr.match(/\.(jpeg|jpg|gif|png)$/i)) {
                     imgQrHtml = `<img src="${fileQr}" class="img-qrcode" alt="QR Code">`;
