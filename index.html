@@ -725,10 +725,8 @@
                 const causeDeces = getVal(ligne, ['Cause décès', 'Cause deces']);
                 const age = getVal(ligne, ['Age', 'Âge']);
                 const mention = getVal(ligne, ['Mention']);
+                const lieuSepul = getVal(ligne, ['Lieu sépulture']);
                
-                let imgQrHtml = fileQr;
-                if (fileQr.match(/\.(jpeg|jpg|gif|png)$/i)) {
-                    imgQrHtml = `<img src="${fileQr}" class="img-qrcode" alt="QR Code">`;
                 }
 
                 const idFiche = ligne._idOriginal !== undefined ? ligne._idOriginal : index;
@@ -748,7 +746,7 @@
                     <td>${age}</td>
                     <td>${mention}</td>
                     <td>${lieuSepul}</td>
-                    
+                  
                 `;
                 tbody.appendChild(tr);
             });
