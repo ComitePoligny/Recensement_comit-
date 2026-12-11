@@ -151,8 +151,6 @@
             margin-top: 20px;
         }
 
-        .img-qrcode { max-width: 50px; max-height: 50px; }
-
         .nom-lien {
             color: #003366;
             font-weight: bold;
@@ -337,28 +335,17 @@
                 <thead>
                     <tr>
                         <th onclick="trierParNom()" style="cursor: pointer; user-select: none;" title="Cliquer pour trier par nom">
-                            Nom (Fiche) <span id="icone-tri-nom">⇅</span>
+                            Nom <span id="icone-tri-nom">⇅</span>
                         </th>
                         <th>Prénom</th>
                         <th>Date de naissance</th>
                         <th>Lieu de naissance / dpt</th>
                         <th>N° dpt</th>
-                        <th>Grade</th>
-                        <th>Matricule recrutement</th>
-                        <th>Matricule au corps</th>
-                        <th>Unité</th>
                         <th>Date de décès</th>
                         <th>Cause du décès</th>
                         <th>Âge</th>
                         <th>Mention</th>
                         <th>Lieu sépulture</th>
-                        <th>Acte de naissance</th>
-                        <th>Acte de décès</th>
-                        <th>Fiche matricule</th>
-                        <th>Mémoire des hommes</th>
-                        <th>Mémorial GenWeb</th>
-                        <th>Fichier QR Code</th>
-                        <th>QR Code</th>
                     </tr>
                 </thead>
                 <tbody id="corps-tableau"></tbody>
@@ -603,7 +590,7 @@
 
             const dest = "souvenir_francais_poligny@hotmail.com";
             const total = document.getElementById('montant-total').textContent;
-            
+
             let detailsAdherants = "";
             const cartes = document.querySelectorAll('.adherant-card');
 
@@ -698,15 +685,6 @@
             return '';
         }
 
-        function creerLien(valeur, texte) {
-            if (!valeur) return '';
-            valeur = String(valeur).trim();
-            if (valeur.startsWith('http://') || valeur.startsWith('https://')) {
-                return `<a href="${valeur}" target="_blank">${texte || 'Consulter'}</a>`;
-            }
-            return valeur;
-        }
-
         // --- DONNÉES ET TRI POUR GITHUB PAGES ---
         let donneesGlobales = [];
         let triAscendant = true;
@@ -720,139 +698,88 @@
 
                 const nom = getVal(ligne, ['Nom']);
                 const prenom = getVal(ligne, ['Prénom', 'Prenom', 'prenoms', 'prénoms']);
-                const dateNaiss = getVal(ligne, ['Date de naissance','date_naissance']);
-                const lieuNaiss = getVal(ligne, ['Lieu de naissancedépartement', 'Lieu de naissance','lieu_naissance']);
-                const numDept = getVal(ligne, ['Numéro de département', 'Numero de departement', 'Num dept']);
-                const grade = getVal(ligne, ['Grade']);
-                const matRecrut = getVal(ligne, ['Matricule au recrutement']);
-                const matCorps = getVal(ligne, ['Matricule au corps']);
-                const unite = getVal(ligne, ['Unité', 'Unite']);
-                const dateDeces = getVal(ligne, ['Date de décès', 'Date de deces','date_deces']);
-                const causeDeces = getVal(ligne, ['Cause décès', 'Cause deces']);
-                const age = getVal(ligne, ['Age', 'Âge']);
+                const dateNaiss = getVal(ligne, ['Date de naissance', 'date_naissance']);
+                const lieuNaiss = getVal(ligne, ['Lieu de naissance / dpt', 'Lieu de naissancedépartement', 'Lieu de naissance', 'lieu_naissance']);
+                const numDept = getVal(ligne, ['N° dpt', 'Numéro de département', 'Numero de departement', 'Num dept']);
+                const dateDeces = getVal(ligne, ['Date de décès', 'Date de deces', 'date_deces']);
+                const causeDeces = getVal(ligne, ['Cause du décès', 'Cause décès', 'Cause deces']);
+                const age = getVal(ligne, ['Âge', 'Age']);
                 const mention = getVal(ligne, ['Mention']);
-                const lieuSepul = getVal(ligne, ['Lieu sépulture']);
-                const acteNaiss = getVal(ligne, ['acte de naissance']);
-                const acteDeces = getVal(ligne, ['acte de décès', 'acte de deces']);
-                const ficheMat = getVal(ligne, ['fiche matricule']);
-                const memoireHommes = getVal(ligne, ['Fiche Mémoire des hommes', 'fiche memoire des hommes', 'memoire des hommes']);
-                const memorialGenweb = getVal(ligne, ['Fiche Mémorial GenWeb', 'fiche memorial genweb', 'memorial genweb']);
-                const fileQr = getVal(ligne, ['FICHIER QRCODE', 'fichier qrcode']);
-                const qrCode = getVal(ligne, ['QRCODE', 'qrcode']);
+                const lieuSepul = getVal(ligne, ['Lieu sépulture', 'Lieu sepulture']);
 
-                let imgQrHtml = fileQr;
-                if (fileQr.match(/\.(jpeg|jpg|gif|png)$/i)) {
-                    imgQrHtml = `<img src="${fileQr}" class="img-qrcode" alt="QR Code">`;
-                }
+                const lienFiche = nom
+                    ? `<a href="fiche.html?id=${encodeURIComponent(index)}" class="nom-lien">${nom}</a>`
+                    : '';
 
-                const idFiche = ligne._idOriginal !== undefined ? ligne._idOriginal : index;
+                const colonnes = [
+                    lienFiche,
+                    prenom,
+                    dateNaiss,
+                    lieuNaiss,
+                    numDept,
+                    dateDeces,
+                    causeDeces,
+                    age,
+                    mention,
+                    lieuSepul
+                ];
 
-                tr.innerHTML = `
-                    <td><a href="fiche.html?id=${idFiche}" class="nom-lien">${nom}</a></td>
-                    <td>${prenom}</td>
-                    <td>${dateNaiss}</td>
-                    <td>${lieuNaiss}</td>
-                    <td>${numDept}</td>
-                    <td>${grade}</td>
-                    <td>${matRecrut}</td>
-                    <td>${matCorps}</td>
-                    <td>${unite}</td>
-                    <td>${dateDeces}</td>
-                    <td>${causeDeces}</td>
-                    <td>${age}</td>
-                    <td>${mention}</td>
-                    <td>${lieuSepul}</td>
-                    <td>${creerLien(acteNaiss, 'Acte')}</td>
-                    <td>${creerLien(acteDeces, 'Acte')}</td>
-                    <td>${creerLien(ficheMat, 'Fiche')}</td>
-                    <td>${creerLien(memoireHommes, 'Mémoire')}</td>
-                    <td>${creerLien(memorialGenweb, 'GenWeb')}</td>
-                    <td>${imgQrHtml}</td>
-                    <td>${creerLien(qrCode, 'Lien QR')}</td>
-                `;
+                colonnes.forEach(val => {
+                    const td = document.createElement('td');
+                    td.innerHTML = val || '';
+                    tr.appendChild(td);
+                });
+
                 tbody.appendChild(tr);
             });
         }
 
         function trierParNom() {
-            triAscendant = !triAscendant;
-            const icone = document.getElementById('icone-tri-nom');
-            
+            if (!donneesGlobales || donneesGlobales.length === 0) return;
+
             donneesGlobales.sort((a, b) => {
-                const nomA = getVal(a, ['Nom']).toLowerCase();
-                const nomB = getVal(b, ['Nom']).toLowerCase();
-                return triAscendant 
-                    ? nomA.localeCompare(nomB, 'fr') 
-                    : nomB.localeCompare(nomA, 'fr');
+                const nomA = String(getVal(a, ['Nom']) || '').toLowerCase().trim();
+                const nomB = String(getVal(b, ['Nom']) || '').toLowerCase().trim();
+
+                if (nomA < nomB) return triAscendant ? -1 : 1;
+                if (nomA > nomB) return triAscendant ? 1 : -1;
+                return 0;
             });
 
+            triAscendant = !triAscendant;
+            const icone = document.getElementById('icone-tri-nom');
             if (icone) {
-                icone.textContent = triAscendant ? ' ▲' : ' ▼';
+                icone.textContent = triAscendant ? '⇅' : (nomA => '↑');
+                icone.textContent = triAscendant ? '↑' : '↓';
             }
 
             affichageTableau(donneesGlobales);
         }
 
-        // Chargement du fichier tombes.json
-        fetch('./tombes.json?v=' + new Date().getTime())
+        // CHARGEMENT DES DONNÉES JSON
+        fetch('tombes.json')
             .then(response => {
-                if (!response.ok) {
-                    throw new Error(`Erreur ${response.status} : Le fichier "tombes.json" est introuvable sur le serveur.`);
-                }
-                return response.text();
+                if (!response.ok) throw new Error('Erreur réseau');
+                return response.json();
             })
-            .then(textData => {
-                const textPropre = textData.replace(/[\r\n]+/g, " ");
-                return JSON.parse(textPropre);
-            })
-            .then(donnees => {
-                const statusDiv = document.getElementById('status-message');
-
-                if (!Array.isArray(donnees) || donnees.length === 0) {
-                    statusDiv.textContent = "Le fichier tombes.json ne contient aucune donnée.";
-                    return;
-                }
-
-                donneesGlobales = donnees.map((item, index) => {
-                    item._idOriginal = index;
-                    return item;
-                });
-
-                affichageTableau(donneesGlobales);
-
-                statusDiv.style.display = 'none';
+            .then(data => {
+                donneesGlobales = Array.isArray(data) ? data : (data.tombes || []);
+                document.getElementById('status-message').style.display = 'none';
                 document.getElementById('tableau-tombes').style.display = 'table';
+                affichageTableau(donneesGlobales);
             })
             .catch(err => {
-                const statusDiv = document.getElementById('status-message');
-                statusDiv.innerHTML = `<strong>ÉCHEC DU CHARGEMENT :</strong> ${err.message}`;
+                const status = document.getElementById('status-message');
+                status.textContent = `Impossible de charger tombes.json (${err.message}).`;
             });
-    </script>
 
-    <!-- SCRIPT GOATCOUNTER DE COMPTABILISATION -->
-    <script data-goatcounter="https://souvenirfrancaispoligny.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-
-    <!-- SCRIPT DE RÉCUPÉRATION ET D'AFFICHAGE DES VISITES -->
-    <script>
-        fetch('https://souvenirfrancaispoligny.goatcounter.com/counter/TOTAL.json')
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById('stats-visites').textContent = data.count;
-            })
-            .catch(() => {
-                document.getElementById('compteur-visites').style.display = 'none';
-            });
-    </script>
-
-    <!-- SCRIPT RÉCUPÉRATION DATE DE MISE À JOUR (GITHUB API) -->
-    <script>
-        const dateModif = new Date(document.lastModified);
-        const options = { year: 'numeric', month: 'long', day: 'numeric' };
-        
-        if (!isNaN(dateModif.getTime())) {
-            document.getElementById('date-mise-a-jour').textContent = dateModif.toLocaleDateString('fr-FR', options);
-        } else {
-            document.getElementById('date-mise-a-jour').textContent = 'Non disponible';
+        // DATE DE MISE À JOUR
+        const majEl = document.getElementById('date-mise-a-jour');
+        if (majEl) {
+            const d = new Date(document.lastModified);
+            majEl.textContent = isNaN(d.getTime())
+                ? new Date().toLocaleDateString('fr-FR')
+                : d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
         }
     </script>
 </body>
